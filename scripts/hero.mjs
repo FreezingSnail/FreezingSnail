@@ -22,13 +22,13 @@ const C = {
 const pills = [
   ["C++", 46],
   ["Rust", 54],
-  ["Go", 42],
+  ["TypeScript", 82],
 ];
 
 let pillX = 250;
 const pillMarkup = pills
   .map(([label, width]) => {
-    const markup = `<g transform="translate(${pillX} 232)"><rect width="${width}" height="24" rx="5" fill="${C.panel}" fill-opacity="0.72" stroke="${C.stroke}"/><text x="${width / 2}" y="16" text-anchor="middle" fill="${C.blue}" font-size="11" font-family="${FONT}">${label}</text></g>`;
+    const markup = `<g transform="translate(${pillX} 188)"><rect width="${width}" height="24" rx="5" fill="${C.panel}" fill-opacity="0.72" stroke="${C.stroke}"/><text x="${width / 2}" y="16" text-anchor="middle" fill="${C.blue}" font-size="11" font-family="${FONT}">${label}</text></g>`;
     pillX += width + 10;
     return markup;
   })
@@ -46,7 +46,7 @@ const bubbles = [
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="320" viewBox="0 0 1000 320" role="img" aria-labelledby="title desc">
   <title id="title">FreezingSnail terminal card</title>
-  <desc id="desc">A glassy aqua terminal window with the Snailware logo and a short introduction.</desc>
+  <desc id="desc">A glassy aqua terminal window with the Snailware logo, the FreezingSnail handle, stack pills and a build status.</desc>
   <defs>
     <linearGradient id="aero" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="${C.bg0}"/>
@@ -78,16 +78,13 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="320" v
   <image x="56" y="84" width="128" height="128" href="data:image/png;base64,${logo}" image-rendering="pixelated"/>
   <text x="120" y="238" text-anchor="middle" fill="${C.muted}" font-size="10" letter-spacing="3" font-family="${FONT}">SNAILWARE</text>
 
-  <text x="250" y="82" fill="${C.muted}" font-size="12" font-family="${FONT}">freezing@snail:~$ <tspan fill="${C.green}">whoami</tspan></text>
-  <text x="250" y="122" fill="${C.text}" font-size="30" font-weight="700" font-family="${FONT}">FreezingSnail</text>
-
-  <text x="250" y="158" fill="${C.muted}" font-size="12" font-family="${FONT}">freezing@snail:~$ <tspan fill="${C.green}">cat about.txt</tspan></text>
-  <text x="250" y="194" fill="${C.body}" font-size="14" font-family="${FONT}">small games. local-first tools.</text>
+  <text x="250" y="96" fill="${C.muted}" font-size="12" font-family="${FONT}">freezing@snail:~$ <tspan fill="${C.green}">whoami</tspan></text>
+  <text x="250" y="150" fill="${C.text}" font-size="34" font-weight="700" font-family="${FONT}">FreezingSnail</text>
 
   ${pillMarkup}
 
-  <rect x="250" y="274" width="7" height="14" fill="${C.green}" opacity="0.95"/>
-  <text x="265" y="285" fill="${C.dim}" font-size="10" font-family="${FONT}">status: building</text>
+  <rect x="250" y="248" width="7" height="14" fill="${C.green}" opacity="0.95"/>
+  <text x="265" y="259" fill="${C.dim}" font-size="10" font-family="${FONT}">status: building</text>
 </svg>
 `;
 
